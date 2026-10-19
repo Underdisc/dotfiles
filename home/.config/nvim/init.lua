@@ -61,4 +61,4 @@ local deadPackages = vim
   :filter(function(pack) return not pack.active end)
   :map(function(pack) return pack.spec.name end)
   :totable()
-vim.pack.del(deadPackages)
+if #deadPackages ~= 0 then vim.pack.del(deadPackages) end
