@@ -17,6 +17,27 @@ alias la='ls -a'
 alias ll='ls -l --time-style=long-iso --human-readable'
 alias lla='ls -la'
 
+r() {
+  local action="$1"
+  if [[ "$action" == "" ]]; then
+    echo "Error: Missing action." >&2
+    return
+  fi
+  local host="$2"
+  if [[ "$host" == "" ]]; then
+    echo "Error: Missing hostname." >&2
+    return
+  fi
+  local cwd="$PWD/"
+  if [[ "$action" == "push" ]]; then
+    reflect "$cwd" "$host:$cwd"
+  elif [[ "$action" == "pull" ]]; then
+    reflect "$host:$cwd" "$cwd"
+  else
+    echo "Error: \"$action\" is not an acceptable action." >&2
+  fi
+}
+
 y() {
   local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
   command yazi "$@" --cwd-file="$tmp"
