@@ -18,10 +18,10 @@ alias gawc='git add . && git commit -m "wc"'
 alias grwc='git reset HEAD~1'
 
 function gd(){
-  git number diff --color=always $1 | delta --paging never
+  git number diff --color=always "$@" | delta --paging never
 }
 function gdl(){
-  git number diff --color=always $1 | delta --paging always
+  git number diff --color=always "$@" | delta --paging always
 }
 
 function gf(){
@@ -32,19 +32,19 @@ function gf(){
   format "${files[@]}"
 }
 function gfd(){
-  gf $1
-  gd $1
+  gf "$@"
+  gd "$@"
 }
 function gfdl(){
-  gf $1
-  gdl $1
+  gf "$@"
+  gdl "$@"
 }
 
 function gds(){
-  git number diff --staged --color=always $1 | delta --paging never
+  git number diff --staged --color=always "$@" | delta --paging never
 }
 function gdsl(){
-  git number diff --staged --color=always $1 | delta --paging always
+  git number diff --staged --color=always "$@" | delta --paging always
 }
 
 alias gla='git log --graph --all --abbrev-commit --color=always --decorate --date=format:%g-%m-%d --format=tformat:"%w(80, 0, 2)%C(bold)%C(white){%C(#00dddd)%h%C(white)|%C(#ee44ff)%ad%C(white)|%C(#44ee44)%an%C(#ffaa22)|%D%C(white)} %s"'
