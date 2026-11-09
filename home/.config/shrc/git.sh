@@ -24,7 +24,13 @@ function gdl(){
   git number diff --color=always $1 | delta --paging always
 }
 
-alias gf='git number -c clang-format -style=file -i'
+function gf(){
+  files=()
+  git list "$@" | while read file; do
+    files+=($file);
+  done
+  format "${files[@]}"
+}
 function gfd(){
   gf $1
   gd $1

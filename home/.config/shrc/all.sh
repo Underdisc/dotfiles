@@ -57,6 +57,19 @@ t() {
   command btop --config $system_config --preset 0
 }
 
+format() {
+  for file in "$@"; do
+    extension="${file##*.}"
+    if [[ "$extension" =~ ^(ts|js|html|css)$ ]]; then
+      prettier --write --log-level warn "$file"
+    elif [[ "$extension" =~ ^(cc|hh|h)$ ]]; then
+      clang-format -style=file -i "$file"
+    elif [[ "$extension" =~ ^(lua)$ ]]; then
+      stylua --search-parent-directories "$file"
+    fi
+  done;
+}
+
 mkcd()
 {
   mkdir $1
