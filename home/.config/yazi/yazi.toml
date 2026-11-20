@@ -26,7 +26,7 @@ libreoffice = [ { run = "libreoffice %s", orphan = true, for = "unix" } ]
 [open]
 rules = [
   { mime = "audio/*", use = "vlc" },
-  { mime = "audio/*", use = "vlc" },
+  { mime = "video/*", use = "vlc" },
   { mime = "image/*", use = "eom" },
   { mime = "text/*", use = "nvim" },
   { mime = "application/json", use = "nvim" },
