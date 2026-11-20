@@ -7,6 +7,8 @@ alias nb='node build.js'
 alias rmd='rm -rf'
 alias diff='diff --color'
 alias lapdf='latex -c-style-errors -output-format=pdf'
+alias clip='xclip -selection clipboard'
+
 alias rsyncd='rsync --daemon --no-detach'
 base_rsync_flags='--human-readable --recursive --times --modify-window=3 --devices --links --specials --verbose --itemize-changes --progress'
 alias archive="rsync $base_rsync_flags"
