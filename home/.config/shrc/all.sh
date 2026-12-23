@@ -30,11 +30,12 @@ r() {
     echo "Error: Missing hostname." >&2
     return
   fi
+  local rest="${@:3}"
   local cwd="$PWD/"
   if [[ "$action" == "push" ]]; then
-    reflect "$cwd" "$host:$cwd"
+    reflect $rest "$cwd" "$host:$cwd"
   elif [[ "$action" == "pull" ]]; then
-    reflect "$host:$cwd" "$cwd"
+    reflect $rest "$host:$cwd" "$cwd"
   else
     echo "Error: \"$action\" is not an acceptable action." >&2
   fi
